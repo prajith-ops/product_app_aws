@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import axios from 'axios';
+import { useNavigate,useLocation } from 'react-router-dom';
+import axiosInstance from '../axiosinterceptor';
 
 const Add = () => {
   const [product, setProduct] = useState({
@@ -22,24 +24,55 @@ const Add = () => {
   };
 
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
 
-    axios.post('http://localhost:4900/product/add', product)
-      .then((res) => {
-        alert('Product added successfully!');
-        setProduct({
-          Product_title: '',
-          Product_description: '',
-          status: '',
-          imageurl: ''
-        });
+
+  const handleSubmit=(e)=>{
+    e.preventDefault()
+    if(location.state!=null){
+        axiosInstance.put('http://localhost:4900/product/update/'+location.state.product._id,product)
+        .then((res)=>{
+          setProduct({
+        Product_title:"",
+        Product_description:"",
+        status:"",
+        imageurl:""
       })
-      .catch((err) => {
-        console.error(err);
-        alert('Error adding product');
-      });
-  };
+          navigate('/')
+        })
+        .catch((err)=>{
+          console.error(err)
+        })
+    }else{
+      axiosInstance.post('http://localhost:4900/product/add',product)
+      .then((res)=>{
+      setProduct({
+        Product_title:"",
+        Product_description:"",
+        status:"",
+        imageurl:""
+      })
+      navigate('/')
+    })
+    .catch((err)=>{
+      console.error(err)
+    })
+    }
+  }
+  
+  let location = useLocation();//to track current location 
+  const navigate = useNavigate(); 
+  useEffect(()=>{
+    if(location.state!=null){
+      setProduct({...product,
+        Product_title:location.state.product.Product_title,
+        Product_description:location.state.product.Product_description,
+        status:location.state.product.status,
+        imageurl:location.state.product.imageurl
+
+      })
+
+    }
+  },[])
 
   return (
     <div style={{ marginLeft: 550, marginTop: 150 }}>

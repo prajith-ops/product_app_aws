@@ -1,6 +1,7 @@
 const express=require('express')
 const router=express.Router()
 const userModel=require('../model/UserData')
+const jwt = require("jsonwebtoken");
 
 router.use(express.json());
 router.use(express.urlencoded({extended: true}));
@@ -15,8 +16,9 @@ router.post("/login",async (req,res)=>{
     }
 
     if(user.password ===req.body.password){
-        
-        res.status(200).send({message:"Login successful"});
+        const payload={uname:req.body.email,pwd:req.body.password}
+        const token=jwt.sign(payload,"secret")
+        res.status(200).send({message:"Login successful",usertoken:token});
     }
    
     else{

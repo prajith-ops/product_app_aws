@@ -8,6 +8,8 @@ import Typography from '@mui/material/Typography';
 import { useEffect } from 'react';
 import { useState } from 'react';
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom';
+import axiosInstance from '../axiosinterceptor';
 
 const Home = () => {
     // const products=[{
@@ -27,6 +29,7 @@ const Home = () => {
 
     // ]
     const [products,setProducts]=useState([]);
+    const token=localStorage.getItem('token');
     useEffect(()=>{
         axios.get('http://localhost:4900/product/')
         .then((res)=>{
@@ -38,13 +41,31 @@ const Home = () => {
             alert("Invalid credentials or server error");
         })
     },[])
+        // function for delete
+  const deleteProduct = (id) => {
+    axiosInstance.delete('http://localhost:4900/product/delete/' + id)
+      .then((res) => {
+        window.location.reload()
+      })
+      .catch((err) => {
+        console.log(err)
+      })
+
+      //function for update
+
+     
+}
+ let navigate=useNavigate()
+      let updateproduct=(product)=>{
+     navigate('/add',{state:{product}})
+}
   return (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {products.map((product, index) => (
-        <Card key={index} sx={{ maxWidth: 345,marginTop:5 }}>
+        <Card key={index} sx={{ maxWidth: 300,marginTop:5 }}>
           <CardMedia
             component="img"
-            height="140"
+            height= "140"
             image={product.imageurl}
             title={product.Product_title}
           />
@@ -60,8 +81,13 @@ const Home = () => {
             </Typography>
           </CardContent>
           <CardActions>
-            <Button size="small">Update</Button>
-            <Button size="small">Delete</Button>
+             { token && (
+              <>
+            <Button size="small"onClick={()=>{updateproduct(product)}} >EDIT</Button>
+            <Button size="small" onClick={() => { deleteProduct(product._id) }} color='error'>Delete</Button>
+            </>
+             )}
+            <Button size='small'>Learn More</Button>
           </CardActions>
         </Card>
       ))}

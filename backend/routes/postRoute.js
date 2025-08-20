@@ -1,8 +1,24 @@
 const express=require('express')
 const router=express.Router()
 const posts=require('../model/productData')
+const jwt = require("jsonwebtoken");
 
 
+
+
+function verifyToken(req,res,next){
+    let token=req.headers.token
+    try{
+        if(!token) throw 'unauthorised Access'
+        let payload=jwt.verify(token,"secret")
+        if(!payload) throw "unauthorised Access"
+        next()
+
+    }    
+    catch(error){
+        res.json({message:error})
+    }
+}
 
 router.get('/',async(req,res)=>{
 try{
@@ -17,7 +33,7 @@ catch(error){
 })
 
 
-router.post('/add',async(req,res)=>{
+router.post('/add',verifyToken,async(req,res)=>{
 try{
     const post =req.body;
     const data = await posts(post).save()
@@ -31,7 +47,7 @@ catch(error){
 
 
 
-router.delete("/delete/:id",async(req,res)=>{
+router.delete("/delete/:id",verifyToken,async(req,res)=>{
 try{
     const id=req.params.id;
     await posts.findByIdAndDelete(id);
@@ -44,7 +60,7 @@ catch(error){
 }
 });
 
-router.put("/update/:id", async (req, res) => {
+router.put("/update/:id",verifyToken, async (req, res) => {
     try {
         const id = req.params.id;
         const updatedPost = await posts.findByIdAndUpdate(id, req.body, { new: true });

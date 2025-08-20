@@ -7,6 +7,7 @@ const cors = require('cors');
 const postRoute=require('./routes/postRoute')
 const UserRoute=require('./routes/userRoute');
 const connectDB = require('./db/connection');
+const jwt=require("jsonwebtoken")
 
 
 
