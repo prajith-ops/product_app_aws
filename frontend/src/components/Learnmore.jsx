@@ -9,7 +9,7 @@ const Learnmore = () => {
     const { product_id } = useParams();
     console.log("product id is ", product_id)
     useEffect(() => {
-        axios.get(`http://localhost:4900/product/learn/${product_id}`)
+        axios.get(`/api/product/learn/${product_id}`)
             .then((res) => {
                 setDetails(res.data)
             })

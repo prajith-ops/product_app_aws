@@ -32,7 +32,7 @@ const Home = () => {
     const [products,setProducts]=useState([]);
     const token=localStorage.getItem('token');
     useEffect(()=>{
-        axios.get('http://localhost:4900/product/')
+        axios.get('/api/product/')
         .then((res)=>{
             setProducts(res.data)
 
@@ -44,7 +44,7 @@ const Home = () => {
     },[])
         // function for delete
   const deleteProduct = (id) => {
-    axiosInstance.delete('api/product/delete/' + id)
+    axiosInstance.delete('/product/delete/' + id)
       .then((res) => {
         window.location.reload()
       })

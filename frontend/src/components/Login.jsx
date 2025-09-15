@@ -15,7 +15,7 @@ const Login = () => {
     const navigate=useNavigate()
     function capValue(e){
         e.preventDefault()
-        axios.post ('http://localhost:4900/user/login',form2)
+        axios.post ('/api/user/login',form2)
         .then((res)=>{
             console.log('Form Submitted: ',form2)
             alert(res.data.message)
