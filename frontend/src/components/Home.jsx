@@ -10,6 +10,7 @@ import { useState } from 'react';
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom';
 import axiosInstance from '../axiosinterceptor';
+import { Link } from 'react-router-dom';
 
 const Home = () => {
     // const products=[{
@@ -87,9 +88,9 @@ const Home = () => {
             <Button size="small" onClick={() => { deleteProduct(product._id) }} color='error'>Delete</Button>
             </>
              )}
-            <Button size='small'>Learn More</Button>
-          </CardActions>
-        </Card>
+            <Link to={`/learnmore/${product._id}`}><Button>Learnmore</Button></Link> 
+          </CardActions> 
+       </Card>
       ))}
     </div>
   )

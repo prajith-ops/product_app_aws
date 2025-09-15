@@ -32,6 +32,17 @@ catch(error){
 
 })
 
+router.get('/learn/:id', async (req, res) => {
+    try {
+        const id=req.params.id
+        const data = await productModel.findById(id,req.body)
+        res.status(200).send(data)
+    }
+    catch (err) {
+        console.log(err)
+    }
+})
+
 
 router.post('/add',verifyToken,async(req,res)=>{
 try{
