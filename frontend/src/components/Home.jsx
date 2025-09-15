@@ -44,7 +44,7 @@ const Home = () => {
     },[])
         // function for delete
   const deleteProduct = (id) => {
-    axiosInstance.delete('http://localhost:4900/product/delete/' + id)
+    axiosInstance.delete('api/product/delete/' + id)
       .then((res) => {
         window.location.reload()
       })

@@ -29,7 +29,7 @@ const Add = () => {
   const handleSubmit=(e)=>{
     e.preventDefault()
     if(location.state!=null){
-        axiosInstance.put('http://localhost:4900/product/update/'+location.state.product._id,product)
+        axiosInstance.put('api/product/update/'+location.state.product._id,product)
         .then((res)=>{
           setProduct({
         Product_title:"",
@@ -43,7 +43,7 @@ const Add = () => {
           console.error(err)
         })
     }else{
-      axiosInstance.post('http://localhost:4900/product/add',product)
+      axiosInstance.post('api/product/add',product)
       .then((res)=>{
       setProduct({
         Product_title:"",
